@@ -25,6 +25,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import PlainTextResponse
 from loguru import logger
 
 from src.api.v1 import health, olts, onus
@@ -122,7 +123,7 @@ METRICS_STATE = {
 }
 
 
-@app.get("/metrics")
+@app.get("/metrics", response_class=PlainTextResponse)
 async def metrics() -> str:
     """Minimal text-format metrics. Replace with prometheus-client in production."""
     uptime = time.time() - METRICS_STATE["started_at"]
